@@ -1,0 +1,988 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFin AI — Personal Finance Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="431053bc4ba4d78b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'info': '#38BDF8',
+        'on-info': '#082F49',
+        'light-primary': '#340075',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4C1D95',
+        'light-on-primary-container': '#E9D5FF',
+        'light-secondary': '#545F73',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E0F8',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#411D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#622F00',
+        'light-on-tertiary-container': '#FFDCC5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#E8DFF1',
+        'light-on-surface-variant': '#4A4452',
+        'light-outline': '#7B7483',
+        'light-outline-variant': '#CCC3D4',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#260059',
+        'dark-primary-container': '#4C1D95',
+        'dark-on-primary-container': '#EBDCFF',
+        'dark-secondary': '#BCC7DE',
+        'dark-on-secondary': '#111C2D',
+        'dark-secondary-container': '#3E495D',
+        'dark-on-secondary-container': '#D8E3FB',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#301400',
+        'dark-tertiary-container': '#622F00',
+        'dark-on-tertiary-container': '#FFDCC5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#060E20',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#4A4452',
+        'dark-on-surface-variant': '#CCC3D4',
+        'dark-outline': '#958E9E',
+        'dark-outline-variant': '#3F465C',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#131B2E',
+        'dark-inverse-primary': '#572BA0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-surface-dim/70 dark:bg-dark-surface-dim/70 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Responsive Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">neurology</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SmartFin AI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wealth Intelligence</span>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Quick Add Primary CTA -->
+        <button id="open-tx-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add transaction</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container/15 dark:bg-dark-primary-container/40 text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#income" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-md">Income</span>
+          </a>
+          <a href="#expenses" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Expenses</span>
+          </a>
+          <a href="#budgets" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+            <span data-design-text-token="label-md">Budgets</span>
+          </a>
+          <a href="#savings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">savings</span>
+            <span data-design-text-token="label-md">Savings goals</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Reports &amp; analytics</span>
+          </a>
+          <a href="#ai-assistant" id="nav-ai-link" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md">AI assistant</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-gutter-xs py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">AI</span>
+          </a>
+          <a href="#recurring" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-md">Recurring</span>
+          </a>
+          <a href="#debt" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_score</span>
+            <span data-design-text-token="label-md">Debt &amp; loans</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Demo Mode Indicator -->
+      <div class="p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-info" aria-hidden="true">science</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Demo ledger active</span>
+          </div>
+          <button id="reset-demo-btn" type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Glassmorphic Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Global Search -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full max-w-md">
+            <span class="sr-only">Search transactions</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" placeholder="Search transactions, categories, or amounts..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Currency Pill -->
+          <span data-design-text-token="label-md" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+            PKR (Rs.)
+          </span>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- Notification Center Trigger -->
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span id="notif-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error"></span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm z-50">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Alerts</span>
+                <button id="mark-all-read-btn" type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Mark all read</button>
+              </div>
+              <div id="notif-list" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </div>
+
+          <!-- User Profile Dropdown -->
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-label="User profile menu" class="inline-flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-sm">AK</span>
+              <span data-design-text-token="label-md" class="hidden md:inline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Ahsan Khan</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs z-50">
+              <div class="px-gutter-sm py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ahsan Khan</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ahsan@smartfin.pk</p>
+              </div>
+              <a href="#settings" class="px-gutter-sm py-gutter-xs rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                <span>Profile &amp; preferences</span>
+              </a>
+              <a href="#admin" class="px-gutter-sm py-gutter-xs rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span>System configuration</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-section">
+        <!-- Page Title & Date Filter Bar -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Financial overview</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Real-time cash flow, budget pacing, and AI-guided savings insights in PKR.</p>
+          </div>
+
+          <!-- Date Filters -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Date range filter">
+            <button type="button" data-filter="today" class="date-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Today</button>
+            <button type="button" data-filter="week" class="date-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">This week</button>
+            <button type="button" data-filter="month" class="date-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-transparent transition-colors duration-state-change">This month</button>
+            <button type="button" data-filter="last_month" class="date-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">Last month</button>
+            <button type="button" data-filter="year" class="date-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">This year</button>
+          </div>
+        </section>
+
+        <!-- 6 Summary KPI Cards -->
+        <section aria-label="Financial summary cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Card 1: Total Balance -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total balance</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">account_balance_wallet</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p id="kpi-balance" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">Rs. 1,482,500</p>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+12.4%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Up from Rs. 1,318,950 last month</p>
+          </article>
+
+          <!-- Card 2: Total Income -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total income</h2>
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">trending_up</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p id="kpi-income" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">Rs. 345,000</p>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+8.2%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Salary + freelance retainers</p>
+          </article>
+
+          <!-- Card 3: Total Expenses -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total expenses</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-error dark:text-dark-error" aria-hidden="true">trending_down</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p id="kpi-expenses" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">Rs. 198,400</p>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">-4.1%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rs. 8,500 lower than last month</p>
+          </article>
+
+          <!-- Card 4: Monthly Savings -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Monthly savings</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">savings</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p id="kpi-savings" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">Rs. 146,600</p>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+18.6%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Allocated across 3 active goals</p>
+          </article>
+
+          <!-- Card 5: Budget Remaining -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Budget remaining</h2>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">account_balance</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p id="kpi-budget" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">Rs. 41,600</p>
+              <span id="kpi-budget-badge" data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">82.7% used</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Out of Rs. 240,000 monthly cap</p>
+          </article>
+
+          <!-- Card 6: Savings Rate -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Savings rate</h2>
+              <span class="material-symbols-outlined text-[20px] text-info" aria-hidden="true">speed</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p id="kpi-rate" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">42.5%</p>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+3.8%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Exceeds your 35.0% monthly target</p>
+          </article>
+        </section>
+
+        <!-- AI Financial Assistant Highlight Card -->
+        <section class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary/30 dark:border-dark-primary/30 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md max-w-prose">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SmartFin AI insight</h2>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Educational guidance</span>
+              </div>
+              <p id="ai-summary-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Based on your recorded ledger, Food &amp; Dining is at 82% of its Rs. 35,000 budget (Rs. 6,300 left). Shifting Rs. 4,500 from discretionary subscriptions accelerates your Laptop goal by 3 weeks.
+              </p>
+            </div>
+          </div>
+
+          <form id="ai-quick-form" class="flex items-center gap-gutter-sm w-full lg:w-auto lg:min-w-[360px]">
+            <input id="ai-quick-input" type="text" placeholder="Ask about your spending, budget, or savings..." class="flex-1 px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Ask AI</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Charts Grid (6 Charts) -->
+        <section aria-label="Financial analytics charts" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <!-- Chart 1: Income vs Expenses -->
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Income vs expenses</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">6-month comparative cash flow</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Income</span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>Expenses</span>
+              </div>
+            </header>
+            <div id="chart-income-expense" class="w-full h-52 flex items-end justify-between gap-gutter-sm pt-gutter-md"></div>
+          </article>
+
+          <!-- Chart 2: Expense Category Breakdown -->
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Expense categories</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Share of spending by category</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">PKR</span>
+            </header>
+            <div class="flex flex-col sm:flex-row items-center gap-gutter-lg">
+              <div id="chart-category-pie" class="w-40 h-40 shrink-0 relative flex items-center justify-center"></div>
+              <div id="chart-category-legend" class="flex-1 w-full grid grid-cols-1 gap-gutter-xs"></div>
+            </div>
+          </article>
+
+          <!-- Chart 3: Monthly Spending Trend -->
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Monthly spending trend</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rolling 6-month outflow trajectory</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">-4.1% MoM</span>
+            </header>
+            <div id="chart-spending-trend" class="w-full h-44"></div>
+          </article>
+
+          <!-- Chart 4: Savings Growth -->
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Savings growth</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cumulative reserve accumulation</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">+Rs. 542,000 YTD</span>
+            </header>
+            <div id="chart-savings-growth" class="w-full h-44"></div>
+          </article>
+
+          <!-- Chart 5: Cash Flow Net Movement -->
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Net cash flow</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Monthly surplus after all expenses</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Positive 6/6 mo</span>
+            </header>
+            <div id="chart-cashflow" class="w-full h-44 flex items-end justify-between gap-gutter-sm pt-gutter-md"></div>
+          </article>
+
+          <!-- Chart 6: Weekly Spending -->
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Weekly spending</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily outflow across the current week</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Avg Rs. 5,420/day</span>
+            </header>
+            <div id="chart-weekly" class="w-full h-44 flex items-end justify-between gap-gutter-sm pt-gutter-md"></div>
+          </article>
+        </section>
+
+        <!-- Recent Transactions Ledger -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Recent transactions</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing latest recorded income and expense entries</p>
+            </div>
+            <button id="export-csv-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export CSV</span>
+            </button>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <!-- COMPONENT: table-interactive -->
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Title</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Category</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Method</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Date</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"><span data-design-text-token="label-md">Amount</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"><span data-design-text-token="label-md">Action</span></th>
+                  </tr>
+                </thead>
+                <tbody id="tx-table-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Transaction Modal -->
+  <div id="tx-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-light-surface-dim/75 dark:bg-dark-surface-dim/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="tx-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Add transaction</h2>
+        <button id="close-tx-modal-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="tx-form" class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex items-center justify-center gap-gutter-xs p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer has-[:checked]:bg-light-primary-container has-[:checked]:text-light-on-primary-container dark:has-[:checked]:bg-dark-primary-container dark:has-[:checked]:text-dark-on-primary-container">
+            <input type="radio" name="txType" value="expense" checked class="sr-only">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove_circle_outline</span>
+            <span class="font-label text-label-md">Expense</span>
+          </label>
+          <label class="flex items-center justify-center gap-gutter-xs p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer has-[:checked]:bg-success-container has-[:checked]:text-on-success-container">
+            <input type="radio" name="txType" value="income" class="sr-only">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle_outline</span>
+            <span class="font-label text-label-md">Income</span>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Title</span>
+          <input id="tx-title" type="text" required placeholder="e.g., Grocery Run or Freelance Milestone" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Amount (PKR)</span>
+            <input id="tx-amount" type="number" min="1" required placeholder="4500" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Category</span>
+            <select id="tx-category" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <option value="Food &amp; Dining">Food &amp; Dining</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Rent">Rent</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelancing">Freelancing</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Payment method</span>
+            <select id="tx-method" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Date</span>
+            <input id="tx-date" type="date" value="2026-12-08" required class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-tx-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">Save transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'smartfin_demo_transactions_v1';
+      const SEED_TRANSACTIONS = [
+        { id: 'tx-1', type: 'income', title: 'Monthly Salary — TechCorp', category: 'Salary', method: 'Bank Transfer', date: '2026-12-01', amount: 285000 },
+        { id: 'tx-2', type: 'income', title: 'UI Architecture Retainer', category: 'Freelancing', method: 'Bank Transfer', date: '2026-12-04', amount: 60000 },
+        { id: 'tx-3', type: 'expense', title: 'Apartment Rent — DHA Phase 6', category: 'Rent', method: 'Bank Transfer', date: '2026-12-02', amount: 85000 },
+        { id: 'tx-4', type: 'expense', title: 'Metro Cash & Carry Groceries', category: 'Food & Dining', method: 'Debit Card', date: '2026-12-05', amount: 18450 },
+        { id: 'tx-5', type: 'expense', title: 'LESCO Electricity & Fiber', category: 'Utilities', method: 'Bank Transfer', date: '2026-12-06', amount: 24200 },
+        { id: 'tx-6', type: 'expense', title: 'Fuel & Careem Rides', category: 'Transportation', method: 'Credit Card', date: '2026-12-07', amount: 14800 },
+        { id: 'tx-7', type: 'expense', title: 'Cafe Aylanto Dinner', category: 'Food & Dining', method: 'Credit Card', date: '2026-12-08', amount: 10250 },
+        { id: 'tx-8', type: 'expense', title: 'Cloud & Streaming Stack', category: 'Subscriptions', method: 'Credit Card', date: '2026-12-08', amount: 7900 }
+      ];
+
+      let alerts = [
+        { id: 'a1', level: 'warning', text: 'Food & Dining reached 82% of Rs. 35,000 budget', read: false },
+        { id: 'a2', level: 'info', text: 'Fiber Internet (Rs. 5,400) due in 3 days', read: false },
+        { id: 'a3', level: 'success', text: 'Emergency Fund crossed 60% milestone', read: true }
+      ];
+
+      function loadTransactions() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return SEED_TRANSACTIONS.slice();
+      }
+
+      function saveTransactions(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      let transactions = loadTransactions();
+      let activeFilter = 'month';
+      let searchQuery = '';
+
+      function formatPKR(n) {
+        return 'Rs. ' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function renderKPIs() {
+        const multiplier = activeFilter === 'today' ? 0.12 : activeFilter === 'week' ? 0.35 : activeFilter === 'last_month' ? 0.94 : activeFilter === 'year' ? 11.4 : 1;
+        const baseIncome = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+        const baseExpense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+
+        const income = baseIncome * multiplier;
+        const expenses = (baseExpense + 37800) * multiplier;
+        const savings = Math.max(0, income - expenses);
+        const balance = 1335900 + (baseIncome - baseExpense);
+        const budgetCap = 240000 * multiplier;
+        const budgetRemaining = Math.max(0, budgetCap - expenses);
+        const budgetPct = budgetCap > 0 ? Math.min(100, (expenses / budgetCap) * 100) : 0;
+        const rate = income > 0 ? ((savings / income) * 100) : 0;
+
+        document.getElementById('kpi-balance').textContent = formatPKR(balance);
+        document.getElementById('kpi-income').textContent = formatPKR(income);
+        document.getElementById('kpi-expenses').textContent = formatPKR(expenses);
+        document.getElementById('kpi-savings').textContent = formatPKR(savings);
+        document.getElementById('kpi-budget').textContent = formatPKR(budgetRemaining);
+        document.getElementById('kpi-budget-badge').textContent = budgetPct.toFixed(1) + '% used';
+        document.getElementById('kpi-rate').textContent = rate.toFixed(1) + '%';
+      }
+
+      function renderCharts() {
+        const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const incVals = [310, 315, 328, 320, 319, 345];
+        const expVals = [205, 212, 196, 210, 207, 198];
+        const maxVal = 360;
+
+        // 1. Income vs Expenses grouped bars
+        const ieEl = document.getElementById('chart-income-expense');
+        ieEl.innerHTML = months.map((m, i) => {
+          const ih = Math.round((incVals[i] / maxVal) * 140);
+          const eh = Math.round((expVals[i] / maxVal) * 140);
+          return `
+            <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+              <div class="w-full flex items-end justify-center gap-1 h-36">
+                <div style="height:${ih}px" class="w-3 sm:w-4 rounded-t bg-success transition-opacity hover:opacity-80" title="${m} Income: Rs. ${incVals[i]}k"></div>
+                <div style="height:${eh}px" class="w-3 sm:w-4 rounded-t bg-light-primary dark:bg-dark-primary transition-opacity hover:opacity-80" title="${m} Expense: Rs. ${expVals[i]}k"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${m}</span>
+            </div>`;
+        }).join('');
+
+        // 2. Category Donut + Legend
+        const catTotals = {};
+        transactions.filter(t => t.type === 'expense').forEach(t => {
+          catTotals[t.category] = (catTotals[t.category] || 0) + t.amount;
+        });
+        const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        const totalExp = entries.reduce((s, e) => s + e[1], 0) || 1;
+        const colorClasses = ['text-light-primary dark:text-dark-primary', 'text-info', 'text-warning', 'text-success'];
+        const dotClasses = ['bg-light-primary dark:bg-dark-primary', 'bg-info', 'bg-warning', 'bg-success'];
+
+        let offset = 0;
+        const circles = entries.map((e, idx) => {
+          const pct = (e[1] / totalExp) * 100;
+          const dash = `${pct} ${100 - pct}`;
+          const c = `<circle cx="18" cy="18" r="15.915" fill="transparent" stroke="currentColor" stroke-width="3.6" stroke-dasharray="${dash}" stroke-dashoffset="${-offset}" class="${colorClasses[idx % colorClasses.length]}"></circle>`;
+          offset += pct;
+          return c;
+        }).join('');
+
+        document.getElementById('chart-category-pie').innerHTML = `
+          <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">${circles}</svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total</span>
+            <span class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">${Math.round(totalExp / 1000)}k</span>
+          </div>`;
+
+        document.getElementById('chart-category-legend').innerHTML = entries.map((e, idx) => `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full ${dotClasses[idx % dotClasses.length]}"></span>
+              ${e[0]}
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">${formatPKR(e[1])}</span>
+          </div>`).join('');
+
+        // 3. Monthly Spending Trend SVG Line
+        document.getElementById('chart-spending-trend').innerHTML = `
+          <svg viewBox="0 0 300 120" class="w-full h-full text-light-primary dark:text-dark-primary" preserveAspectRatio="none">
+            <polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="10,75 65,60 120,82 175,65 230,70 290,85" />
+            <circle cx="290" cy="85" r="4" fill="currentColor" />
+          </svg>`;
+
+        // 4. Savings Growth SVG Line
+        document.getElementById('chart-savings-growth').innerHTML = `
+          <svg viewBox="0 0 300 120" class="w-full h-full text-success" preserveAspectRatio="none">
+            <polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="10,95 65,82 120,66 175,54 230,38 290,18" />
+            <circle cx="290" cy="18" r="4" fill="currentColor" />
+          </svg>`;
+
+        // 5. Cash Flow Net Movement Bars
+        const netVals = [105, 103, 132, 110, 112, 147];
+        document.getElementById('chart-cashflow').innerHTML = months.map((m, i) => {
+          const h = Math.round((netVals[i] / 160) * 110);
+          return `
+            <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+              <div class="w-full flex items-end justify-center h-28">
+                <div style="height:${h}px" class="w-6 rounded-t bg-info/80 hover:bg-info transition-colors" title="${m} Net: +Rs. ${netVals[i]}k"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${m}</span>
+            </div>`;
+        }).join('');
+
+        // 6. Weekly Spending Bars
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const dayVals = [4.2, 6.8, 3.5, 5.1, 8.4, 7.2, 2.7];
+        document.getElementById('chart-weekly').innerHTML = days.map((d, i) => {
+          const h = Math.round((dayVals[i] / 10) * 110);
+          return `
+            <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+              <div class="w-full flex items-end justify-center h-28">
+                <div style="height:${h}px" class="w-5 rounded-t bg-warning/80 hover:bg-warning transition-colors" title="${d}: Rs. ${dayVals[i]}k"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${d}</span>
+            </div>`;
+        }).join('');
+      }
+
+      function renderTransactions() {
+        const tbody = document.getElementById('tx-table-body');
+        const filtered = transactions.filter(t => {
+          if (!searchQuery) return true;
+          const q = searchQuery.toLowerCase();
+          return t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || String(t.amount).includes(q);
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="px-gutter-md py-gutter-lg text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No matching transactions found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(t => {
+          const isInc = t.type === 'income';
+          const amtClass = isInc ? 'text-success' : 'text-light-error dark:text-dark-error';
+          const sign = isInc ? '+' : '-';
+          return `
+            <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">${t.title}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.category}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.method}</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.date}</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-right ${amtClass}">${sign}${formatPKR(t.amount)}</td>
+              <td class="px-gutter-md py-gutter-sm text-right">
+                <button type="button" data-delete-id="${t.id}" aria-label="Delete transaction" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('[data-delete-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-id');
+            transactions = transactions.filter(t => t.id !== id);
+            saveTransactions(transactions);
+            refreshAll();
+          });
+        });
+      }
+
+      function renderNotifications() {
+        const listEl = document.getElementById('notif-list');
+        const unread = alerts.filter(a => !a.read).length;
+        document.getElementById('notif-dot').classList.toggle('hidden', unread === 0);
+        listEl.innerHTML = alerts.map(a => `
+          <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-xs ${a.read ? 'opacity-60' : ''}">
+            <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">${a.text}</span>
+          </div>`).join('');
+      }
+
+      function refreshAll() {
+        renderKPIs();
+        renderCharts();
+        renderTransactions();
+        renderNotifications();
+      }
+
+      // Theme Toggle
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.classList.toggle('dark');
+        document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // Sidebar Mobile Drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      function toggleSidebar(open) {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => toggleSidebar(false));
+      backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Dropdowns
+      const notifDrop = document.getElementById('notif-dropdown');
+      const profDrop = document.getElementById('profile-dropdown');
+      document.getElementById('notif-btn').addEventListener('click', () => {
+        notifDrop.classList.toggle('hidden');
+        profDrop.classList.add('hidden');
+      });
+      document.getElementById('profile-btn').addEventListener('click', () => {
+        profDrop.classList.toggle('hidden');
+        notifDrop.classList.add('hidden');
+      });
+      document.getElementById('mark-all-read-btn').addEventListener('click', () => {
+        alerts = alerts.map(a => ({ ...a, read: true }));
+        renderNotifications();
+      });
+
+      // Date Filters
+      document.querySelectorAll('.date-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.date-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'date-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-transparent transition-colors duration-state-change'
+              : 'date-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change';
+          });
+          renderKPIs();
+        });
+      });
+
+      // Global Search
+      document.getElementById('global-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTransactions();
+      });
+
+      // Quick AI Form
+      document.getElementById('ai-quick-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('ai-quick-input').value.trim();
+        if (!q) return;
+        const inc = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+        const exp = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+        document.getElementById('ai-summary-text').textContent =
+          `Analysis for "${q}": Recorded income is ${formatPKR(inc)} and recorded expenses are ${formatPKR(exp)}. Your largest category is Rent; keeping Food & Dining under Rs. 35,000 preserves your 42.5% savings rate. (Educational guidance based on recorded ledger.)`;
+        document.getElementById('ai-quick-input').value = '';
+      });
+
+      // Add Transaction Modal
+      const modal = document.getElementById('tx-modal');
+      function setModal(open) {
+        modal.classList.toggle('hidden', !open);
+        modal.classList.toggle('flex', open);
+      }
+      document.getElementById('open-tx-modal-btn').addEventListener('click', () => setModal(true));
+      document.getElementById('close-tx-modal-btn').addEventListener('click', () => setModal(false));
+      document.getElementById('cancel-tx-btn').addEventListener('click', () => setModal(false));
+
+      document.getElementById('tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.querySelector('input[name="txType"]:checked').value;
+        const title = document.getElementById('tx-title').value.trim();
+        const amount = Number(document.getElementById('tx-amount').value);
+        const category = document.getElementById('tx-category').value;
+        const method = document.getElementById('tx-method').value;
+        const date = document.getElementById('tx-date').value;
+        if (!title || !amount) return;
+
+        transactions.unshift({ id: 'tx-' + Date.now(), type, title, category, method, date, amount });
+        saveTransactions(transactions);
+        document.getElementById('tx-form').reset();
+        setModal(false);
+        refreshAll();
+      });
+
+      // Reset Demo Data
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        transactions = SEED_TRANSACTIONS.slice();
+        saveTransactions(transactions);
+        refreshAll();
+      });
+
+      // CSV Export
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const rows = [['Title', 'Type', 'Category', 'Method', 'Date', 'Amount (PKR)']].concat(
+          transactions.map(t => [t.title, t.type, t.category, t.method, t.date, t.amount])
+        );
+        const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'smartfin-transactions.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      refreshAll();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "SmartFin AI",
+  "description": "Personal finance dashboard, income and expense ledger, savings goals tracker, and AI wealth insights in PKR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

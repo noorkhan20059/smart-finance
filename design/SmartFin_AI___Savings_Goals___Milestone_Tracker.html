@@ -1,0 +1,765 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFin AI — Savings Goals &amp; Milestone Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="431053bc4ba4d78b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'info': '#38BDF8',
+        'on-info': '#082F49',
+        'light-primary': '#340075',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4C1D95',
+        'light-on-primary-container': '#E9D5FF',
+        'light-secondary': '#545F73',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E0F8',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#411D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#622F00',
+        'light-on-tertiary-container': '#FFDCC5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#E8DFF1',
+        'light-on-surface-variant': '#4A4452',
+        'light-outline': '#7B7483',
+        'light-outline-variant': '#CCC3D4',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#260059',
+        'dark-primary-container': '#4C1D95',
+        'dark-on-primary-container': '#EBDCFF',
+        'dark-secondary': '#BCC7DE',
+        'dark-on-secondary': '#111C2D',
+        'dark-secondary-container': '#3E495D',
+        'dark-on-secondary-container': '#D8E3FB',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#301400',
+        'dark-tertiary-container': '#622F00',
+        'dark-on-tertiary-container': '#FFDCC5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#060E20',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#4A4452',
+        'dark-on-surface-variant': '#CCC3D4',
+        'dark-outline': '#958E9E',
+        'dark-outline-variant': '#3F465C',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#131B2E',
+        'dark-inverse-primary': '#572BA0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-surface-dim/70 dark:bg-dark-surface-dim/70 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Responsive Left Sidebar (Exact Shell Parity) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">neurology</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SmartFin AI</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wealth Intelligence</span>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Quick Add Primary CTA -->
+        <button id="open-goal-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Create goal</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../transactions/Transactions.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-md">Income</span>
+          </a>
+          <a href="../transactions/Transactions.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Expenses</span>
+          </a>
+          <a href="#budgets" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+            <span data-design-text-token="label-md">Budgets</span>
+          </a>
+          <a href="#savings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container/15 dark:bg-dark-primary-container/40 text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">savings</span>
+            <span data-design-text-token="label-lg">Savings goals</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Reports &amp; analytics</span>
+          </a>
+          <a href="#ai-assistant" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md">AI assistant</span>
+            </span>
+            <span data-design-text-token="label-sm" class="px-gutter-xs py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">AI</span>
+          </a>
+          <a href="#recurring" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-md">Recurring</span>
+          </a>
+          <a href="#debt" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_score</span>
+            <span data-design-text-token="label-md">Debt &amp; loans</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Demo Mode Indicator -->
+      <div class="p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-info" aria-hidden="true">science</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Demo ledger active</span>
+          </div>
+          <button id="reset-demo-btn" type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Glassmorphic Top Navigation Bar (Exact Shell Parity) -->
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Global Search -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full max-w-md">
+            <span class="sr-only">Search savings goals</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input id="global-search" type="search" placeholder="Search goals by name or description..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-design-text-token="label-md" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+            PKR (Rs.)
+          </span>
+
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span id="notif-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error"></span>
+            </button>
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm z-50">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Alerts</span>
+                <button id="mark-all-read-btn" type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Mark all read</button>
+              </div>
+              <div id="notif-list" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-label="User profile menu" class="inline-flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-label text-label-sm">AK</span>
+              <span data-design-text-token="label-md" class="hidden md:inline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Ahsan Khan</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs z-50">
+              <div class="px-gutter-sm py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Ahsan Khan</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ahsan@smartfin.pk</p>
+              </div>
+              <a href="#settings" class="px-gutter-sm py-gutter-xs rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                <span>Profile &amp; preferences</span>
+              </a>
+              <a href="#admin" class="px-gutter-sm py-gutter-xs rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span>System configuration</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Savings goals &amp; milestones</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Track reserve targets, fund or withdraw balances, and estimate required monthly contributions.</p>
+          </div>
+          <button id="page-create-goal-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change self-start md:self-auto">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New savings goal</span>
+          </button>
+        </section>
+
+        <!-- Summary KPI Strip -->
+        <section aria-label="Savings summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total saved</span>
+            <p id="kpi-total-saved" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-success">Rs. 0</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Combined target</span>
+            <p id="kpi-total-target" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">Rs. 0</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining to target</span>
+            <p id="kpi-total-remaining" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-light-primary dark:text-dark-primary">Rs. 0</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Est. monthly pace</span>
+            <p id="kpi-monthly-req" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums text-info">Rs. 0/mo</p>
+          </article>
+        </section>
+
+        <!-- Goals Grid -->
+        <section id="goals-grid" aria-label="Active savings goals" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Goal Modal -->
+  <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-light-surface-dim/75 dark:bg-dark-surface-dim/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="goal-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Create savings goal</h2>
+        <button id="close-goal-modal-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="goal-form" class="flex flex-col gap-gutter-md">
+        <input id="goal-edit-id" type="hidden" value>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Goal name</span>
+          <input id="goal-name" type="text" required placeholder="e.g., Emergency Fund or Buy a Laptop" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Target amount (PKR)</span>
+            <input id="goal-target" type="number" min="100" required placeholder="500000" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Current saved (PKR)</span>
+            <input id="goal-saved" type="number" min="0" required placeholder="125000" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Target date</span>
+            <input id="goal-date" type="date" value="2027-06-30" required class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Icon</span>
+            <select id="goal-icon" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <option value="laptop_mac">Laptop</option>
+              <option value="directions_car">Car</option>
+              <option value="shield">Emergency Fund</option>
+              <option value="flight_takeoff">Travel</option>
+              <option value="school">Education</option>
+              <option value="home">House</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Description</span>
+          <input id="goal-desc" type="text" placeholder="Short milestone note..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-goal-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">Save goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Withdraw Funds Modal -->
+  <div id="fund-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-light-surface-dim/75 dark:bg-dark-surface-dim/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="fund-modal-title">
+    <div class="w-full max-w-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="fund-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Adjust goal balance</h2>
+        <button id="close-fund-modal-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="fund-form" class="flex flex-col gap-gutter-md">
+        <input id="fund-goal-id" type="hidden" value>
+        <input id="fund-mode" type="hidden" value="add">
+        <p id="fund-goal-label" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Amount (PKR)</span>
+          <input id="fund-amount" type="number" min="1" required placeholder="15000" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md">
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-fund-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+          <button id="submit-fund-btn" type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'smartfin_demo_goals_v1';
+      const SEED_GOALS = [
+        { id: 'g-1', name: 'Emergency Fund', icon: 'shield', target: 600000, saved: 384000, date: '2027-06-30', desc: '6-month household liquidity reserve' },
+        { id: 'g-2', name: 'Buy a Laptop', icon: 'laptop_mac', target: 420000, saved: 315000, date: '2027-03-15', desc: 'MacBook Pro M4 workstation upgrade' },
+        { id: 'g-3', name: 'Travel Fund', icon: 'flight_takeoff', target: 180000, saved: 180000, date: '2027-01-20', desc: 'Hunza & Skardu spring expedition' },
+        { id: 'g-4', name: 'Buy a Car', icon: 'directions_car', target: 2500000, saved: 875000, date: '2028-12-01', desc: 'Down payment for hybrid sedan' },
+        { id: 'g-5', name: 'Education', icon: 'school', target: 350000, saved: 140000, date: '2027-09-01', desc: 'Executive AI & FinTech certification' },
+        { id: 'g-6', name: 'House Savings', icon: 'home', target: 5000000, saved: 1100000, date: '2029-12-31', desc: 'Residential plot & down payment fund' }
+      ];
+
+      let alerts = [
+        { id: 'a1', text: 'Travel Fund reached 100% of Rs. 180,000 target', read: false },
+        { id: 'a2', text: 'Buy a Laptop is 75% funded — Rs. 105,000 left', read: false }
+      ];
+
+      function loadGoals() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return SEED_GOALS.slice();
+      }
+
+      function saveGoals(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      let goals = loadGoals();
+      let searchQuery = '';
+
+      function formatPKR(n) {
+        return 'Rs. ' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function monthsBetweenNow(targetDateStr) {
+        const now = new Date('2026-12-08T00:00:00');
+        const target = new Date(targetDateStr + 'T00:00:00');
+        const diffMonths = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+        return Math.max(1, diffMonths);
+      }
+
+      function renderGoals() {
+        const filtered = goals.filter(g => {
+          if (!searchQuery) return true;
+          const q = searchQuery.toLowerCase();
+          return g.name.toLowerCase().includes(q) || (g.desc || '').toLowerCase().includes(q);
+        });
+
+        const totalSaved = goals.reduce((s, g) => s + g.saved, 0);
+        const totalTarget = goals.reduce((s, g) => s + g.target, 0);
+        const totalRem = Math.max(0, totalTarget - totalSaved);
+        const totalMonthly = goals.reduce((s, g) => {
+          const rem = Math.max(0, g.target - g.saved);
+          return s + (rem > 0 ? rem / monthsBetweenNow(g.date) : 0);
+        }, 0);
+
+        document.getElementById('kpi-total-saved').textContent = formatPKR(totalSaved);
+        document.getElementById('kpi-total-target').textContent = formatPKR(totalTarget);
+        document.getElementById('kpi-total-remaining').textContent = formatPKR(totalRem);
+        document.getElementById('kpi-monthly-req').textContent = formatPKR(totalMonthly) + '/mo';
+
+        const grid = document.getElementById('goals-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No savings goals match your search.</div>`;
+          return;
+        }
+
+        const circumference = 2 * Math.PI * 34; // r=34 -> ~213.6
+        grid.innerHTML = filtered.map(g => {
+          const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
+          const remaining = Math.max(0, g.target - g.saved);
+          const monthsLeft = monthsBetweenNow(g.date);
+          const monthlyReq = remaining > 0 ? Math.ceil(remaining / monthsLeft) : 0;
+          const dashOffset = circumference - (pct / 100) * circumference;
+
+          const ringColor = pct >= 100 ? 'text-success' : pct >= 50 ? 'text-light-primary dark:text-dark-primary' : 'text-info';
+          const badgeClass = pct >= 100
+            ? 'bg-success-container text-on-success-container'
+            : pct >= 50
+              ? 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container'
+              : 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface';
+          const badgeLabel = pct >= 100 ? 'Goal achieved' : pct >= 75 ? '75%+ milestone' : pct >= 50 ? 'Halfway there' : `${monthsLeft} mo left`;
+
+          return `
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">${g.icon || 'savings'}</span>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${badgeClass}">${badgeLabel}</span>
+                </div>
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${g.name}</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">${g.desc || ''}</p>
+                </div>
+              </header>
+
+              <!-- Circular Progress & Figures -->
+              <div class="flex items-center gap-gutter-md py-gutter-xs">
+                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
+                    <circle cx="40" cy="40" r="34" fill="transparent" stroke="currentColor" stroke-width="6" class="text-light-surface-container-highest dark:text-dark-surface-container-highest"></circle>
+                    <circle cx="40" cy="40" r="34" fill="transparent" stroke="currentColor" stroke-width="6" stroke-linecap="round"
+                      stroke-dasharray="${circumference.toFixed(1)}"
+                      stroke-dashoffset="${dashOffset.toFixed(1)}"
+                      style="transform-box: fill-box; transform-origin: center;"
+                      class="${ringColor} transition-[stroke-dashoffset] duration-surface-enter ease-surface-enter"></circle>
+                  </svg>
+                  <span class="absolute font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">${pct}%</span>
+                </div>
+
+                <div class="flex-1 flex flex-col gap-gutter-xs min-w-0">
+                  <div class="flex items-baseline justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved</span>
+                    <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">${formatPKR(g.saved)}</span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">${formatPKR(g.target)}</span>
+                  </div>
+                  <div class="flex items-baseline justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">${formatPKR(remaining)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Monthly Estimate & Target Date -->
+              <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target ${g.date}</span>
+                <span class="font-mono text-mono-sm tabular-nums text-info">${remaining > 0 ? formatPKR(monthlyReq) + '/mo needed' : 'Complete'}</span>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-fund-id="${g.id}" data-fund-mode="add" class="px-gutter-sm py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md hover:opacity-90">Add money</button>
+                  <button type="button" data-fund-id="${g.id}" data-fund-mode="withdraw" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:opacity-90">Withdraw</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-edit-goal="${g.id}" aria-label="Edit goal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" data-delete-goal="${g.id}" aria-label="Delete goal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </footer>
+            </article>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-fund-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-fund-id');
+            const mode = btn.getAttribute('data-fund-mode');
+            const g = goals.find(x => x.id === id);
+            if (!g) return;
+            document.getElementById('fund-goal-id').value = g.id;
+            document.getElementById('fund-mode').value = mode;
+            document.getElementById('fund-modal-title').textContent = mode === 'add' ? 'Add money to goal' : 'Withdraw from goal';
+            document.getElementById('fund-goal-label').textContent = `${g.name} — Current balance: ${formatPKR(g.saved)}`;
+            document.getElementById('fund-amount').value = '';
+            setFundModal(true);
+          });
+        });
+
+        grid.querySelectorAll('[data-edit-goal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-edit-goal');
+            const g = goals.find(x => x.id === id);
+            if (!g) return;
+            document.getElementById('goal-modal-title').textContent = 'Edit savings goal';
+            document.getElementById('goal-edit-id').value = g.id;
+            document.getElementById('goal-name').value = g.name;
+            document.getElementById('goal-target').value = g.target;
+            document.getElementById('goal-saved').value = g.saved;
+            document.getElementById('goal-date').value = g.date;
+            document.getElementById('goal-icon').value = g.icon || 'savings';
+            document.getElementById('goal-desc').value = g.desc || '';
+            setGoalModal(true);
+          });
+        });
+
+        grid.querySelectorAll('[data-delete-goal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-goal');
+            goals = goals.filter(g => g.id !== id);
+            saveGoals(goals);
+            renderGoals();
+          });
+        });
+      }
+
+      function renderNotifications() {
+        const listEl = document.getElementById('notif-list');
+        const unread = alerts.filter(a => !a.read).length;
+        document.getElementById('notif-dot').classList.toggle('hidden', unread === 0);
+        listEl.innerHTML = alerts.map(a => `
+          <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container ${a.read ? 'opacity-60' : ''}">
+            <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">${a.text}</span>
+          </div>`).join('');
+      }
+
+      // Shell & Theme Controls
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      function toggleSidebar(open) {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      }
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => toggleSidebar(false));
+      backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      const notifDrop = document.getElementById('notif-dropdown');
+      const profDrop = document.getElementById('profile-dropdown');
+      document.getElementById('notif-btn').addEventListener('click', () => {
+        notifDrop.classList.toggle('hidden');
+        profDrop.classList.add('hidden');
+      });
+      document.getElementById('profile-btn').addEventListener('click', () => {
+        profDrop.classList.toggle('hidden');
+        notifDrop.classList.add('hidden');
+      });
+      document.getElementById('mark-all-read-btn').addEventListener('click', () => {
+        alerts = alerts.map(a => ({ ...a, read: true }));
+        renderNotifications();
+      });
+
+      document.getElementById('global-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGoals();
+      });
+
+      // Goal Modal
+      const goalModal = document.getElementById('goal-modal');
+      function setGoalModal(open) {
+        goalModal.classList.toggle('hidden', !open);
+        goalModal.classList.toggle('flex', open);
+      }
+      function openNewGoal() {
+        document.getElementById('goal-modal-title').textContent = 'Create savings goal';
+        document.getElementById('goal-edit-id').value = '';
+        document.getElementById('goal-form').reset();
+        document.getElementById('goal-date').value = '2027-06-30';
+        setGoalModal(true);
+      }
+      document.getElementById('open-goal-modal-btn').addEventListener('click', openNewGoal);
+      document.getElementById('page-create-goal-btn').addEventListener('click', openNewGoal);
+      document.getElementById('close-goal-modal-btn').addEventListener('click', () => setGoalModal(false));
+      document.getElementById('cancel-goal-btn').addEventListener('click', () => setGoalModal(false));
+
+      document.getElementById('goal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('goal-edit-id').value;
+        const name = document.getElementById('goal-name').value.trim();
+        const target = Number(document.getElementById('goal-target').value);
+        const saved = Number(document.getElementById('goal-saved').value);
+        const date = document.getElementById('goal-date').value;
+        const icon = document.getElementById('goal-icon').value;
+        const desc = document.getElementById('goal-desc').value.trim();
+        if (!name || !target) return;
+
+        if (editId) {
+          goals = goals.map(g => g.id === editId ? { ...g, name, target, saved, date, icon, desc } : g);
+        } else {
+          goals.unshift({ id: 'g-' + Date.now(), name, target, saved, date, icon, desc });
+        }
+        saveGoals(goals);
+        setGoalModal(false);
+        renderGoals();
+      });
+
+      // Fund Modal
+      const fundModal = document.getElementById('fund-modal');
+      function setFundModal(open) {
+        fundModal.classList.toggle('hidden', !open);
+        fundModal.classList.toggle('flex', open);
+      }
+      document.getElementById('close-fund-modal-btn').addEventListener('click', () => setFundModal(false));
+      document.getElementById('cancel-fund-btn').addEventListener('click', () => setFundModal(false));
+
+      document.getElementById('fund-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('fund-goal-id').value;
+        const mode = document.getElementById('fund-mode').value;
+        const amt = Number(document.getElementById('fund-amount').value);
+        if (!id || !amt) return;
+        goals = goals.map(g => {
+          if (g.id !== id) return g;
+          const nextSaved = mode === 'add' ? g.saved + amt : Math.max(0, g.saved - amt);
+          return { ...g, saved: nextSaved };
+        });
+        saveGoals(goals);
+        setFundModal(false);
+        renderGoals();
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        goals = SEED_GOALS.slice();
+        saveGoals(goals);
+        renderGoals();
+      });
+
+      renderGoals();
+      renderNotifications();
+    })();
+  </script>
+
+
+</body></html>
